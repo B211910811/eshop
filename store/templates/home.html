@@ -1,11 +1,64 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>Онлайн худалдааны систем</h1>
-</body>
-</html>
+{% extends 'layout.html' %}
+
+{% block title %}Home | E-Shop{% endblock %}
+{% block content %}
+
+<header class="bg-dark py-5">
+    <div class="container px-4 px-lg-5 my-5">
+        <div class="text-center text-white">
+            <h1 class="display-4 fw-bolder">Бүгдийг нь эндээс</h1>
+            <p class="lead fw-normal text-white-50 mb-0">Төрөл бүрийн бараа</p>
+        </div>
+    </div>
+</header>
+<!-- Section-->
+<section class="py-5">
+    <div class="container px-4 px-lg-5 mt-5">
+        <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+            {% for product in products %}
+            <div class="col mb-5">
+                <div class="card h-100" >
+                    {% if product.image %}
+                    <img class="card-img-top" src="{{product.image.url}}" alt="{{product.name}}" style="height: 200px; object-fit: contain;">
+                    {% endif %}
+                    <div class="card-body p-4">
+                        <div class="text-center">
+                            <h5 class="fw-bolder">{{product.name}}</h5>
+                            {% if product.is_sale and product.sale_price %}
+                                <div>
+                                    <span class="text-decoration-line-through text-muted">
+                                        {{ product.price }}₮
+                                    </span>
+                                
+                                    <span class="text-danger fw-bold ms-2">
+                                        {{ product.sale_price }}₮
+                                    </span>
+                                </div>
+                            
+                                <span class="badge bg-danger mt-2">
+                                    SALE
+                                </span>
+                            {% else %}
+                                <span class="fw-bold">
+                                    {{ product.price }}₮
+                                </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                        <div class="text-center">
+                            <a class="btn btn-outline-dark mt-auto" href="{% url 'product_detail' product.id %}">
+                                View details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center">None</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

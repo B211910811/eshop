@@ -1,0 +1,88 @@
+
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block title %}About Us | E-Shop{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-header {
+        background-image: url("{% static 'images/bg-contact.jpg' %}");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        padding: 150px 0;
+        position: relative;
+        color: white;
+    }
+
+    .about-header::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+    }
+
+    .about-header .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    .about-content {
+        max-width: 800px;
+        margin: 60px auto;
+        font-size: 18px;
+        line-height: 1.8;
+    }
+
+    .about-content h2 {
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- About Header -->
+<header class="about-header">
+    <div class="container text-center">
+        <h1 class="display-3 fw-bold">About Us</h1>
+        <p class="lead">Learn more about our store</p>
+    </div>
+</header>
+
+<!-- About Content -->
+<section class="container">
+    <div class="about-content">
+
+        <h2>Who We Are</h2>
+
+        <p>
+            Welcome to E-Shop! We are an online store dedicated to
+            providing quality products at affordable prices.
+        </p>
+
+        <p>
+            Our goal is to make online shopping simple, convenient,
+            and enjoyable for everyone. We believe that customers
+            deserve a reliable shopping experience and quality service.
+        </p>
+
+        <p>
+            We continuously work to improve our products and services
+            to meet the needs of our customers.
+        </p>
+
+        <h2 class="mt-5">Our Mission</h2>
+
+        <p>
+            Our mission is to provide customers with a convenient
+            shopping experience, reliable products, and excellent
+            customer service.
+        </p>
+
+    </div>
+</section>
+
+{% endblock %}
